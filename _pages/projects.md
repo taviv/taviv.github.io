@@ -9,50 +9,31 @@ display_categories: [work, fun]
 horizontal: false
 ---
 
-<!-- pages/projects.md -->
+<!-- pages/projects.md — editorial numbered index -->
 <div class="projects">
 {%- if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
   {%- for category in page.display_categories %}
-  <h2 class="category">{{ category }}</h2>
   {%- assign categorized_projects = site.projects | where: "category", category -%}
+  {%- if categorized_projects.size > 0 %}
   {%- assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal -%}
-  <div class="container">
-    <div class="row row-cols-2">
+  <section class="project-section">
+    <h2 class="project-section-head"><span>{{ category }}</span><b>{{ sorted_projects.size }} case studies</b></h2>
+    <ol class="project-index">
     {%- for project in sorted_projects -%}
-      {% include projects_horizontal.html %}
+      {% include project_row.html index=forloop.index %}
     {%- endfor %}
-    </div>
-  </div>
-  {%- else -%}
-  <div class="grid">
-    {%- for project in sorted_projects -%}
-      {% include projects.html %}
-    {%- endfor %}
-  </div>
-  {%- endif -%}
-  {% endfor %}
-
+    </ol>
+  </section>
+  {%- endif %}
+  {%- endfor %}
 {%- else -%}
-<!-- Display projects without categories -->
   {%- assign sorted_projects = site.projects | sort: "importance" -%}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal -%}
-  <div class="container">
-    <div class="row row-cols-2">
+  <section class="project-section">
+    <ol class="project-index">
     {%- for project in sorted_projects -%}
-      {% include projects_horizontal.html %}
+      {% include project_row.html index=forloop.index %}
     {%- endfor %}
-    </div>
-  </div>
-  {%- else -%}
-  <div class="grid">
-    {%- for project in sorted_projects -%}
-      {% include projects.html %}
-    {%- endfor %}
-  </div>
-  {%- endif -%}
+    </ol>
+  </section>
 {%- endif -%}
 </div>

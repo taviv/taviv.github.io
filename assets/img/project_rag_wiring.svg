@@ -1,0 +1,94 @@
+<svg text-rendering="geometricPrecision" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+  <filter id="lift" x="-10%" y="-10%" width="125%" height="135%">
+    <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0F172A" flood-opacity=".14"/>
+  </filter>
+</defs>
+  <rect width="800" height="500" fill="#F8F6F1"/>
+  <!-- Background dots -->
+  <g fill="#DDD6C8" opacity="0.5">
+    <circle cx="100" cy="80" r="2"/><circle cx="200" cy="60" r="2"/><circle cx="350" cy="90" r="2"/>
+    <circle cx="500" cy="70" r="2"/><circle cx="650" cy="85" r="2"/><circle cx="720" cy="55" r="2"/>
+    <circle cx="80" cy="420" r="2"/><circle cx="180" cy="440" r="2"/><circle cx="700" cy="430" r="2"/>
+  </g>
+  <!-- PDF Document -->
+  <rect filter="url(#lift)" x="55" y="140" width="120" height="155" rx="6" fill="#E7EEFD" stroke="#2563EB" stroke-width="2.6"/>
+  <rect x="55" y="140" width="120" height="30" rx="6" fill="#2563EB"/>
+  <rect x="55" y="160" width="120" height="10" fill="#2563EB"/>
+  <text x="115" y="161" text-anchor="middle" fill="white" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="13" font-weight="750">PDF</text>
+  <text font-weight="550" x="115" y="178" text-anchor="middle" fill="#0284C7" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="11">Drug Monograph</text>
+  <!-- doc lines -->
+  <g stroke="#94A3B8" stroke-width="1.5">
+    <line x1="72" y1="195" x2="158" y2="195"/>
+    <line x1="72" y1="208" x2="158" y2="208"/>
+    <line x1="72" y1="221" x2="145" y2="221"/>
+    <line x1="72" y1="234" x2="158" y2="234"/>
+    <line x1="72" y1="247" x2="138" y2="247"/>
+    <line x1="72" y1="260" x2="158" y2="260"/>
+    <line x1="72" y1="273" x2="150" y2="273"/>
+  </g>
+  <text font-weight="550" x="115" y="308" text-anchor="middle" fill="#0284C7" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="12">TNF Inhibitor</text>
+  <!-- Arrow PDF -> Chunks -->
+  <line x1="175" y1="218" x2="225" y2="218" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arr)"/>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <!-- Chunker box -->
+  <rect filter="url(#lift)" x="225" y="175" width="100" height="85" rx="6" fill="#E4F3F2" stroke="#0D9488" stroke-width="2.1"/>
+  <text x="275" y="200" text-anchor="middle" fill="#0D9488" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="12" font-weight="750">Chunker</text>
+  <text font-weight="550" x="275" y="216" text-anchor="middle" fill="#115E59" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="11">1000 chars</text>
+  <text font-weight="550" x="275" y="230" text-anchor="middle" fill="#115E59" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="11">100 overlap</text>
+  <text font-weight="550" x="275" y="248" text-anchor="middle" fill="#1E3A8A" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="11">LangChain</text>
+  <!-- Arrow chunks -> embedder -->
+  <line x1="325" y1="218" x2="375" y2="218" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr2)"/>
+  <!-- Embedder box -->
+  <rect filter="url(#lift)" x="375" y="155" width="110" height="125" rx="6" fill="#F1E9FD" stroke="#7C3AED" stroke-width="2.1"/>
+  <text x="430" y="178" text-anchor="middle" fill="#7C3AED" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="12" font-weight="750">Gemini</text>
+  <text font-weight="550" x="430" y="194" text-anchor="middle" fill="#5B21B6" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="11">embedding-001</text>
+  <rect filter="url(#lift)" x="388" y="202" width="84" height="18" rx="3" fill="#F1E9FD" stroke="#7C3AED" stroke-width="1.6"/>
+  <text font-weight="550" x="430" y="215" text-anchor="middle" fill="#5B21B6" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="9.2">retrieval_document</text>
+  <rect filter="url(#lift)" x="388" y="228" width="84" height="18" rx="3" fill="#FDEDE4" stroke="#EA580C" stroke-width="1.6"/>
+  <text font-weight="550" x="430" y="241" text-anchor="middle" fill="#9A3412" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="10">retrieval_query</text>
+  <text font-weight="550" x="430" y="268" text-anchor="middle" fill="#1E3A8A" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="10">task_type matters!</text>
+  <!-- Arrow embedder -> chromadb -->
+  <line x1="485" y1="218" x2="535" y2="218" stroke="#7C3AED" stroke-width="2.5" marker-end="url(#arr)"/>
+  <!-- ChromaDB -->
+  <ellipse filter="url(#lift)" cx="600" cy="200" rx="55" ry="14" fill="#F9DCDC" stroke="#DC2626" stroke-width="2.1"/>
+  <rect filter="url(#lift)" x="545" y="200" width="110" height="55" fill="#FBE7E7" stroke="#DC2626" stroke-width="2.1"/>
+  <ellipse filter="url(#lift)" cx="600" cy="255" rx="55" ry="14" fill="#F9DCDC" stroke="#DC2626" stroke-width="2.1"/>
+  <ellipse cx="600" cy="218" rx="55" ry="14" fill="none" stroke="#DC2626" stroke-width="1.6" opacity="0.4"/>
+  <ellipse cx="600" cy="236" rx="55" ry="14" fill="none" stroke="#DC2626" stroke-width="1.6" opacity="0.4"/>
+  <text x="600" y="232" text-anchor="middle" fill="#991B1B" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="12" font-weight="750">ChromaDB</text>
+  <text font-weight="550" x="622" y="300" text-anchor="start" fill="#991B1B" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="11">Vector Store</text>
+  <!-- Question box -->
+  <rect filter="url(#lift)" x="220" y="360" width="200" height="50" rx="8" fill="#FDEDE4" stroke="#EA580C" stroke-width="2.1"/>
+  <text x="320" y="381" text-anchor="middle" fill="#EA580C" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="12" font-weight="750">"What is the initiation</text>
+  <text x="320" y="397" text-anchor="middle" fill="#EA580C" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="12" font-weight="750">dose?"</text>
+  <!-- Arrow question -> embedder -->
+  <path d="M 320 360 Q 320 310 430 280" stroke="#EA580C" stroke-width="2.1" fill="none" stroke-dasharray="5,3" marker-end="url(#arr3)"/>
+  <!-- Arrow chromadb -> answer -->
+  <path d="M 600 269 Q 600 340 540 385" stroke="#DC2626" stroke-width="2.1" fill="none" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <!-- Answer box -->
+  <rect filter="url(#lift)" x="460" y="360" width="280" height="70" rx="8" fill="#E4F3F2" stroke="#0D9488" stroke-width="2.1"/>
+  <text x="600" y="382" text-anchor="middle" fill="#0D9488" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="12" font-weight="750">Gemini 2.5 Flash Answer</text>
+  <text font-weight="550" x="600" y="398" text-anchor="middle" fill="#115E59" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="11">Grounded to retrieved context only.</text>
+  <text font-weight="550" x="600" y="414" text-anchor="middle" fill="#115E59" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="11">"I don't know" if not in context.</text>
+  <!-- Title -->
+  <text x="400" y="45" text-anchor="middle" fill="#1E3A8A" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="22" font-weight="750">Clinical Drug Monograph RAG</text>
+  <text font-weight="550" x="400" y="70" text-anchor="middle" fill="#1E3A8A" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="15.5">Gemini Embeddings · ChromaDB · TNF Inhibitor Q&amp;A</text>
+  <!-- Step labels -->
+  <text font-weight="550" x="115" y="130" text-anchor="middle" fill="#475569" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="12">① Load</text>
+  <text font-weight="550" x="275" y="165" text-anchor="middle" fill="#475569" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="12">② Chunk</text>
+  <text font-weight="550" x="430" y="145" text-anchor="middle" fill="#475569" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="12">③ Embed</text>
+  <text font-weight="550" x="600" y="176" text-anchor="middle" fill="#475569" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="12">④ Store</text>
+  <text font-weight="550" x="320" y="350" text-anchor="middle" fill="#475569" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="12">⑤ Query</text>
+  <text font-weight="550" x="600" y="350" text-anchor="middle" fill="#475569" font-family="'Segoe UI Variable Display','Segoe UI','Avenir Next','Helvetica Neue',Helvetica,sans-serif" font-size="12">⑥ Answer</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxMTRlZDk1Ny05YzY2LTQwYzktOGQ2OC03NGExMzMyN2JkZTQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaN6ifSMbKo4HvEchKibh3ZAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozOTkyNDBjNi0wZjM0LTQ5MmQtYTk1NC0zMWRjZDM1ZDYyMDdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo6ZXfmBb1TEPNjqy197gA9AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggxEomRpV0hAYq+BzshKFlvhuSPIPeRiwXgXk7F5Z+ql2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPh3W1AcyP03YHN/5R2/kSIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPAL11dH9UuU1apxRWtYdLID1pH4PzH5TTzkGkN1Iy1iZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSe5Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjExNGVkOTU3LTljNjYtNDBjOS04ZDY4LTc0YTEzMzI3YmRlNC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjViNzBkMTgzLWQ5NjYtNDhlMS05OTAwLTY3MzMyODUzYWU5M3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDESiZGlXSEBir4HOyEoWW+G5I8g95GLBeBeTsXln6qXaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggqxahF5hlpwuoKavhIpvgEk7HIWfXOwcCL9TcuWXs/GeiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggyt2wDK1Jt9ro+K1HWU6pQ3OP+rFlH5Ubpd93OEC98K90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJqMTA9VgLSTY8eJO6y2fRPiPCOO2IsVc2IWHr7lGlY4/3RW1u2upTAy4A2vTgCzW8sCZoV9xisPnpQf7gwINGk=</c2pa:manifest></metadata></svg>

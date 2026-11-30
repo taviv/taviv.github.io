@@ -29,6 +29,15 @@ Sample queries it answers correctly:
     RAG pipeline: PDF monograph loaded and chunked, embedded with Gemini using task-type-optimized vectors, stored in ChromaDB, and retrieved to ground Gemini 2.5 Flash answers to document content only.
 </div>
 
+<div class="row justify-content-center mt-3 mb-2">
+    <div class="col-12">
+        {% include figure.html path="assets/img/project_rag_wiring.svg" title="RAG Wiring Diagram" class="img-fluid rounded z-depth-1" %}
+    </div>
+</div>
+<div class="caption">
+    Wiring view: the monograph is loaded, chunked, embedded and stored once; each question is embedded, matched in ChromaDB and answered by Gemini 2.5 Flash from the retrieved text only.
+</div>
+
 ## Why It's Interesting
 
 Drug monographs are dense, technical, and long. Clinicians and pharmacists reference them frequently but navigating them is slow. A RAG layer turns a static PDF into an interactive Q&A surface — with answers that cite only what's in the document, not hallucinated general knowledge.
