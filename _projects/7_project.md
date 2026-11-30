@@ -29,6 +29,15 @@ I built this pipeline to answer three questions:
     Pipeline architecture: EventBridge triggers a weekly Step Functions run. Lambda functions running DuckDB fetch changed studies, convert them to Parquet, assign ICD-10-CM codes and publish an immutable snapshot on S3. CloudFront dashboards and Athena read from that snapshot.
 </div>
 
+<div class="row justify-content-center mt-3 mb-2">
+    <div class="col-12">
+        {% include figure.html path="assets/img/project_ctgov_wiring.svg" title="Pipeline Wiring Diagram" class="img-fluid rounded z-depth-1" %}
+    </div>
+</div>
+<div class="caption">
+    Wiring view: the weekly Step Functions run, the five-tier ICD-10-CM coding engine, and the S3 snapshot read by the dashboards and Athena.
+</div>
+
 The design is fully serverless: **no database, no VPC, nothing running between runs.** Each Monday, EventBridge starts a Step Functions workflow:
 
 1. **Fetch:** pulls only studies updated since the last successful run from the ClinicalTrials.gov v2 API, requesting only the fields it needs

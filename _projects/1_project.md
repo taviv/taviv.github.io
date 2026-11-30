@@ -29,6 +29,15 @@ Loblaw's 1,300+ pharmacy stores each operated decentralized, transactional dispe
     Platform architecture: data from 1,300+ pharmacy stores, clinical devices, provider registries, and surveys unified in BigQuery, powering NLP, ML, and targeting features.
 </div>
 
+<div class="row justify-content-center mt-3 mb-2">
+    <div class="col-12">
+        {% include figure.html path="assets/img/project_pharmacy_wiring.svg" title="Platform Wiring Diagram" class="img-fluid rounded z-depth-1" %}
+    </div>
+</div>
+<div class="caption">
+    Wiring view: pharmacy, kiosk, provider and survey feeds converge in BigQuery, which powers adherence ML, trial matching and vaccination targeting.
+</div>
+
 ## What I Built and Owned
 
 As Director, Health Data Products & Services, I was accountable for the product strategy, architecture decisions, team delivery, and outcomes. I led a 10-person cross-functional team (ML engineers, data scientists, product owners, clinical analysts) and owned the roadmap from discovery through production.

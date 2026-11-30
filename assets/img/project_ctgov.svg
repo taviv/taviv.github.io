@@ -1,79 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-  <rect width="800" height="500" fill="#0d1b2a"/>
-  <defs>
-    <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#4a90d9"/></marker>
-    <marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1abc9c"/></marker>
-    <marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#f39c12"/></marker>
-  </defs>
-  <g font-family="monospace" text-anchor="middle">
-    <text x="400" y="34" fill="#7ec8e3" font-size="15" font-weight="bold">ClinicalTrials.gov → ICD-10-CM → Dashboards (serverless, weekly)</text>
-
-    <!-- Source -->
-    <rect x="30" y="150" width="120" height="90" rx="6" fill="#1a2744" stroke="#4a90d9" stroke-width="2"/>
-    <text x="90" y="180" fill="#4a90d9" font-size="11" font-weight="bold">ClinicalTrials</text>
-    <text x="90" y="195" fill="#4a90d9" font-size="11" font-weight="bold">.gov v2 API</text>
-    <text x="90" y="215" fill="#7fb3d3" font-size="9">~224k phased</text>
-    <text x="90" y="228" fill="#7fb3d3" font-size="9">studies</text>
-
-    <!-- Scheduler -->
-    <rect x="200" y="62" width="400" height="34" rx="6" fill="#162032" stroke="#5d8aa8" stroke-width="1.5"/>
-    <text x="400" y="84" fill="#7fb3d3" font-size="10">EventBridge: weekly run (Mon) + monthly reference refresh</text>
-    <line x1="400" y1="96" x2="400" y2="118" stroke="#5d8aa8" stroke-width="1.5" marker-end="url(#a1)"/>
-
-    <!-- Step Functions frame -->
-    <rect x="185" y="120" width="430" height="150" rx="8" fill="none" stroke="#2e5a8e" stroke-width="1.5" stroke-dasharray="5,4"/>
-    <text x="400" y="138" fill="#5d8aa8" font-size="9">Step Functions — Lambda + DuckDB</text>
-
-    <line x1="150" y1="195" x2="200" y2="195" stroke="#4a90d9" stroke-width="2" marker-end="url(#a1)"/>
-    <rect x="205" y="155" width="110" height="80" rx="6" fill="#162032" stroke="#1abc9c" stroke-width="1.5"/>
-    <text x="260" y="180" fill="#1abc9c" font-size="11" font-weight="bold">Fetch</text>
-    <text x="260" y="198" fill="#a9dfbf" font-size="9">incremental</text>
-    <text x="260" y="211" fill="#a9dfbf" font-size="9">since watermark</text>
-    <text x="260" y="224" fill="#a9dfbf" font-size="9">→ NDJSON</text>
-
-    <line x1="315" y1="195" x2="343" y2="195" stroke="#1abc9c" stroke-width="2" marker-end="url(#a2)"/>
-    <rect x="356" y="163" width="104" height="72" rx="6" fill="#162032" stroke="#1abc9c" stroke-width="1"/>
-    <rect x="350" y="157" width="104" height="72" rx="6" fill="#162032" stroke="#1abc9c" stroke-width="1.5"/>
-    <text x="402" y="182" fill="#1abc9c" font-size="11" font-weight="bold">Transform</text>
-    <text x="402" y="200" fill="#a9dfbf" font-size="9">10 in parallel</text>
-    <text x="402" y="213" fill="#a9dfbf" font-size="9">→ Parquet</text>
-
-    <line x1="460" y1="195" x2="488" y2="195" stroke="#1abc9c" stroke-width="2" marker-end="url(#a2)"/>
-    <rect x="495" y="155" width="110" height="80" rx="6" fill="#162032" stroke="#1abc9c" stroke-width="1.5"/>
-    <text x="550" y="180" fill="#1abc9c" font-size="11" font-weight="bold">Build</text>
-    <text x="550" y="198" fill="#a9dfbf" font-size="9">merge + code</text>
-    <text x="550" y="211" fill="#a9dfbf" font-size="9">immutable</text>
-    <text x="550" y="224" fill="#a9dfbf" font-size="9">snapshot</text>
-
-    <!-- Coding tier -->
-    <rect x="185" y="300" width="330" height="150" rx="8" fill="#1b2631" stroke="#f39c12" stroke-width="1.5"/>
-    <text x="350" y="324" fill="#f39c12" font-size="11" font-weight="bold">ICD-10-CM condition coding</text>
-    <text x="350" y="346" fill="#f5cba7" font-size="9">1. MeSH crosswalk (curated, MONDO, UMLS, Wikidata, SNOMED)</text>
-    <text x="350" y="364" fill="#f5cba7" font-size="9">2. Free-text rules + UMLS concept match</text>
-    <text x="350" y="382" fill="#f5cba7" font-size="9">3. Intervention rule (Z23 vaccine trials)</text>
-    <text x="350" y="400" fill="#f5cba7" font-size="9">4. LLM tier: Claude Haiku 4.5 on Bedrock,</text>
-    <text x="350" y="413" fill="#f5cba7" font-size="9">   must quote protocol evidence</text>
-    <text x="350" y="431" fill="#f5cba7" font-size="9">5. MeSH-ancestor fallback · validated vs CMS</text>
-    <line x1="550" y1="235" x2="515" y2="300" stroke="#f39c12" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a3)"/>
-
-    <!-- S3 -->
-    <line x1="605" y1="195" x2="640" y2="195" stroke="#4a90d9" stroke-width="2" marker-end="url(#a1)"/>
-    <rect x="645" y="150" width="125" height="90" rx="6" fill="#1a2744" stroke="#4a90d9" stroke-width="2"/>
-    <text x="707" y="178" fill="#4a90d9" font-size="11" font-weight="bold">S3 Parquet</text>
-    <text x="707" y="196" fill="#7fb3d3" font-size="9">curated/ snapshots</text>
-    <text x="707" y="210" fill="#7fb3d3" font-size="9">CURRENT.json</text>
-    <text x="707" y="224" fill="#7fb3d3" font-size="9">pointer</text>
-
-    <!-- Consumers -->
-    <line x1="707" y1="240" x2="707" y2="298" stroke="#4a90d9" stroke-width="2" marker-end="url(#a1)"/>
-    <rect x="555" y="300" width="215" height="70" rx="6" fill="#162032" stroke="#7ec8e3" stroke-width="1.5"/>
-    <text x="662" y="322" fill="#7ec8e3" font-size="11" font-weight="bold">CloudFront dashboards</text>
-    <text x="662" y="340" fill="#a9cce3" font-size="9">Overview · Study Duration · LLM Coding</text>
-    <text x="662" y="356" fill="#a9cce3" font-size="9">/api/query → DuckDB Lambda</text>
-    <rect x="555" y="385" width="215" height="50" rx="6" fill="#162032" stroke="#7ec8e3" stroke-width="1.5"/>
-    <text x="662" y="406" fill="#7ec8e3" font-size="11" font-weight="bold">Glue + Athena</text>
-    <text x="662" y="423" fill="#a9cce3" font-size="9">ad-hoc SQL</text>
-
-    <text x="400" y="482" fill="#5d8aa8" font-size="10">No database · no VPC · nothing running between runs</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="ClinicalTrials.gov → ICD-10-CM" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+  <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#16181B" stroke-opacity=".05"/></pattern>
+  <marker id="ai" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#16181B" stroke-width="1.4"/></marker>
+  <marker id="as" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#C2402A" stroke-width="1.6"/></marker>
+  <marker id="at" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#1F5E5B" stroke-width="1.4"/></marker>
+</defs>
+<rect width="800" height="600" fill="#F3EEE4"/><rect width="800" height="600" fill="url(#g)"/>
+<text x="40" y="58" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="27" fill="#16181B" letter-spacing="-.4">ClinicalTrials.gov → ICD-10-CM</text>
+<text x="40" y="82" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="11" fill="#5C5F64" letter-spacing="1.2">SERVERLESS · WEEKLY · AWS STEP FUNCTIONS + LAMBDA + DUCKDB</text>
+<text x="760" y="40" text-anchor="end" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#C2402A" letter-spacing="2">FIG. C — PIPELINE</text>
+<line x1="40" y1="100" x2="760" y2="100" stroke="#16181B" stroke-width="1"/>
+<rect x="40" y="99" width="48" height="3" fill="#C2402A"/>
+<rect x="214" y="120" width="372" height="40" fill="none" stroke="#16181B" stroke-width="1.3" stroke-dasharray="4 4"/>
+<text x="228" y="146" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="14" fill="#16181B">EventBridge</text>
+<text x="320" y="145" text-anchor="start" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.5" fill="#5C5F64" letter-spacing="0.3">weekly run (Mon) + monthly refresh</text>
+<path d="M400,164 L400,184" fill="none" stroke="#16181B" stroke-width="1.3" marker-end="url(#ai)"/>
+<rect x="44" y="218" width="140" height="98" fill="#16181B"/>
+<rect x="40" y="214" width="140" height="98" fill="#FBF8F2" stroke="#16181B" stroke-width="1.3"/>
+<text x="54" y="240" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="15" fill="#16181B">Registry</text>
+<text x="54" y="260" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">CT.gov v2 API</text>
+<text x="54" y="275" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">~224k phased</text>
+<text x="54" y="290" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">studies</text>
+<rect x="210" y="190" width="380" height="148" fill="none" stroke="#16181B" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="222" y="208" text-anchor="start" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.5" fill="#5C5F64" letter-spacing="1.2">STEP FUNCTIONS</text>
+<rect x="226" y="226" width="106" height="96" fill="#16181B"/>
+<rect x="222" y="222" width="106" height="96" fill="#FBF8F2" stroke="#16181B" stroke-width="1.3"/>
+<rect x="234" y="234" width="22" height="18" fill="#C2402A"/>
+<text x="245" y="247" text-anchor="middle" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="#F3EEE4">01</text>
+<text x="264" y="248" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="14" fill="#16181B">Fetch</text>
+<text x="236" y="268" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">since last</text>
+<text x="236" y="283" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">watermark</text>
+<text x="236" y="298" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">→ NDJSON</text>
+<rect x="354" y="226" width="106" height="96" fill="#16181B"/>
+<rect x="350" y="222" width="106" height="96" fill="#FBF8F2" stroke="#16181B" stroke-width="1.3"/>
+<rect x="362" y="234" width="22" height="18" fill="#C2402A"/>
+<text x="373" y="247" text-anchor="middle" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="#F3EEE4">02</text>
+<text x="392" y="248" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="13" fill="#16181B">Transform</text>
+<text x="364" y="268" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">×10 parallel</text>
+<text x="364" y="283" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">→ Parquet</text>
+<rect x="482" y="226" width="100" height="96" fill="#16181B"/>
+<rect x="478" y="222" width="100" height="96" fill="#FBF8F2" stroke="#16181B" stroke-width="1.3"/>
+<rect x="490" y="234" width="22" height="18" fill="#C2402A"/>
+<text x="501" y="247" text-anchor="middle" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="#F3EEE4">03</text>
+<text x="520" y="248" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="14" fill="#16181B">Build</text>
+<text x="492" y="268" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">merge + code</text>
+<text x="492" y="283" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">immutable</text>
+<text x="492" y="298" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">snapshot</text>
+<path d="M184,263 L216,263" fill="none" stroke="#C2402A" stroke-width="1.8" marker-end="url(#as)"/>
+<path d="M332,270 L344,270" fill="none" stroke="#C2402A" stroke-width="1.8" marker-end="url(#as)"/>
+<path d="M460,270 L472,270" fill="none" stroke="#C2402A" stroke-width="1.8" marker-end="url(#as)"/>
+<rect x="624" y="218" width="140" height="98" fill="#16181B"/>
+<rect x="620" y="214" width="140" height="98" fill="#16181B" stroke="#16181B" stroke-width="1.3"/>
+<text x="634" y="240" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="15" fill="#F3EEE4">S3 Parquet</text>
+<text x="634" y="260" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#C9C3B6">snapshots/</text>
+<text x="634" y="275" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#C9C3B6">CURRENT.json</text>
+<text x="634" y="290" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#C9C3B6">pointer</text>
+<path d="M594,263 L614,263" fill="none" stroke="#C2402A" stroke-width="1.8" marker-end="url(#as)"/>
+<rect x="624" y="376" width="140" height="70" fill="#16181B"/>
+<rect x="620" y="372" width="140" height="70" fill="#FBF8F2" stroke="#16181B" stroke-width="1.3"/>
+<text x="634" y="398" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="14" fill="#16181B">Dashboards</text>
+<text x="634" y="418" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">CloudFront ·</text>
+<text x="634" y="433" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">DuckDB Lambda</text>
+<rect x="624" y="464" width="140" height="58" fill="#16181B"/>
+<rect x="620" y="460" width="140" height="58" fill="#FBF8F2" stroke="#16181B" stroke-width="1.3"/>
+<text x="634" y="486" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="13" fill="#16181B">Glue + Athena</text>
+<text x="634" y="506" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">ad-hoc SQL</text>
+<path d="M690,316 L690,366" fill="none" stroke="#16181B" stroke-width="1.3" marker-end="url(#ai)"/>
+<path d="M764,292 L778,292 L778,487 L766,487" fill="none" stroke="#16181B" stroke-width="1.3" marker-end="url(#ai)"/>
+<rect x="40" y="372" width="550" height="140" fill="#FBF8F2" stroke="#16181B" stroke-width="1.3"/>
+<text x="56" y="394" text-anchor="start" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.5" fill="#16181B" letter-spacing="1.2">ICD-10-CM CODING TIERS · CHECKED AGAINST CMS RELEASE</text>
+<text x="58" y="418" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" font-weight="600" fill="#16181B">1</text>
+<text x="74" y="418" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#16181B">mesh</text>
+<text x="176" y="418" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#5C5F64">MeSH crosswalk: curated, MONDO, UMLS, Wikidata, SNOMED</text>
+<text x="58" y="437" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" font-weight="600" fill="#16181B">2</text>
+<text x="74" y="437" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#16181B">text</text>
+<text x="176" y="437" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#5C5F64">free-text rules + single-concept UMLS match</text>
+<text x="58" y="456" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" font-weight="600" fill="#16181B">3</text>
+<text x="74" y="456" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#16181B">intervention</text>
+<text x="176" y="456" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#5C5F64">Z23 for healthy-volunteer vaccine trials</text>
+<rect x="48" y="462" width="534" height="18" fill="#C2402A" fill-opacity=".12"/>
+<text x="58" y="475" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" font-weight="600" fill="#C2402A">4</text>
+<text x="74" y="475" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#C2402A">llm</text>
+<text x="176" y="475" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#C2402A">Claude Haiku 4.5 on Bedrock, must quote evidence</text>
+<text x="58" y="494" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" font-weight="600" fill="#16181B">5</text>
+<text x="74" y="494" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#16181B">mesh_ancestor</text>
+<text x="176" y="494" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#5C5F64">broader parent code, last resort</text>
+<path d="M528,322 L528,352 L420,352 L420,366" fill="none" stroke="#16181B" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#ai)"/>
+<line x1="40" y1="554" x2="760" y2="554" stroke="#16181B" stroke-opacity=".25"/>
+<text x="40" y="574" text-anchor="start" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#5C5F64" letter-spacing="1.2">NO DATABASE · NO VPC · NOTHING RUNNING BETWEEN RUNS</text>
+<text x="760" y="574" text-anchor="end" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#C2402A" letter-spacing="1.2">~224K STUDIES</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5MTA0OTFlZC0zNTEwLTRhODUtODA3Zi05YzY2ZTIwZDY2N2IAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOMB7FJJf4do/hCJitv3+rYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphMTRlZGQxYS00NDc5LTQ0YmYtOTU2Mi1mODVhZWQ0NGJiMGVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNozHWN2xRs9CIo63A01MLKkAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgglJlTsdBfXQww4iW39sYtaOQ49CJ7R1/HRaDLx7B+gWqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDPWCf29PMhWLgGdq3lG6aAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGuJN+Y/T49OffIJHbxbJu+nqwRBbBF/RsxvG+ZujfpJZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GS4IZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjkxMDQ5MWVkLTM1MTAtNGE4NS04MDdmLTljNjZlMjBkNjY3Yi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjkyYWJiYzQ5LTEzNjktNDJmMS04OWI4LTMyMmI2N2ZmYWVkMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCUmVOx0F9dDDDiJbf2xi1o5Dj0IntHX8dFoMvHsH6BaqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggIZ2P2wUFX+4yB/W5SAZ4ZYAIdLXNflJIvAedF4DhYk+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggXQABtxc7E+zUFsLLLGDH+ruY5cC8LDwX4religJf9ap0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCu9LB8AcW8cz2M4edDQlWKofd4FqJq0ugtkRYDAKUqwZPJIMOUeoC0i+tMqE7djb2/oS+vpQeiI02vq2WUatHY=</c2pa:manifest></metadata></svg>

@@ -1,0 +1,17 @@
+<!-- _includes/project_row.html -->
+{%- assign num = include.index | prepend: '0' | slice: -2, 2 -%}
+<li class="pi-item" style="--i: {{ include.index | minus: 1 }}">
+  <a class="pi-link" href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
+    <span class="pi-num">{{ num }}</span>
+    <div class="pi-body">
+      <h3 class="pi-title">{{ project.title }}</h3>
+      <p class="pi-desc">{{ project.description }}</p>
+      <span class="pi-more">Read the case study <span aria-hidden="true">&rarr;</span></span>
+    </div>
+    {%- if project.img %}
+    <div class="pi-thumb">
+      <img src="{{ project.img | relative_url }}" alt="" loading="lazy" width="420" height="315">
+    </div>
+    {%- endif %}
+  </a>
+</li>
