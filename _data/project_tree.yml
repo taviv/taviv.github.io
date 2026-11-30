@@ -1,0 +1,37 @@
+# Project chapters, newest first. Each chapter has its own page in the top menu
+# (_pages/health-ai.md, pharmacy-ai.md, agriculture-ai.md) and a tab on /projects/.
+# A project joins a chapter by setting `branch: <key>` in its front matter,
+# and is ordered inside it by `importance` (lower = higher up).
+# `extras` are entries without their own case-study page (papers, talks…).
+
+- key: health
+  name: Health AI
+  url: /health-ai/
+  years: 2024 – now
+  title: AI agents & LLM pipelines for health data
+  org: Independent AI consulting
+  summary: Agentic and retrieval-augmented systems for clinical, trial and billing data, built on AWS Bedrock and Gemini.
+
+- key: pharmacy
+  name: Pharmacy AI
+  url: /pharmacy-ai/
+  years: 2020 – 2023
+  title: Health data & AI at national scale
+  org: Loblaw Companies · Shoppers Drug Mart
+  summary: A patient-centric data and AI platform for Canada's largest pharmacy network, and the research built on it.
+
+- key: agriculture
+  name: Agriculture AI
+  url: /agriculture-ai/
+  years: 2017 – 2020
+  title: Founding an AI company
+  org: DaganTech · AgriLogicAI
+  summary: Satellite imagery and machine learning for crop-yield prediction and agricultural risk.
+  extras:
+    - title: Ensemble of Cubist Models for Soy Yield Prediction Using Soil Features and Remote Sensing Variables
+      description: Tzvi Aviv & V. Lundsgaard-Nielsen. 23rd Conference on Knowledge Discovery and Data Mining (KDD), Halifax, 2017.
+      url: /publications/
+      kind: Paper
+      badge: KDD
+      badge_year: 2017
+      more: See the publication

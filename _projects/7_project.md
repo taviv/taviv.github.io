@@ -3,8 +3,9 @@ layout: page
 title: Clinical Trials Intelligence — ClinicalTrials.gov Pipeline with ICD-10 Coding on AWS
 description: A serverless weekly pipeline that turns ~224k ClinicalTrials.gov studies into an ICD-10-CM-coded analytics layer and dashboards, with an evidence-checked LLM coding tier on Amazon Bedrock
 img: assets/img/project_ctgov.svg
-importance: 3
+importance: 1
 category: work
+branch: health
 related_publications:
 ---
 

@@ -80,7 +80,10 @@
                 </div>
               </li>
               {%- else %}
-              <li class="nav-item {% if page.url contains p.permalink %}active{% endif %}">
+              {%- assign is_active = false -%}
+              {%- if page.url contains p.permalink -%}{%- assign is_active = true -%}{%- endif -%}
+              {%- if p.chapter and page.branch == p.chapter -%}{%- assign is_active = true -%}{%- endif %}
+              <li class="nav-item {% if is_active %}active{% endif %}">
                 {%- if p.permalink contains '/blog/' %}
                 {%- assign url = '/blog/' -%}
                 {%- else -%}

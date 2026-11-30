@@ -1,0 +1,32 @@
+<!-- _includes/project_chapter.html — the list of projects for one chapter.
+     Usage: {% include project_chapter.html key="health" %} -->
+{%- assign chapter = site.data.project_tree | where: "key", include.key | first -%}
+{%- assign chapter_projects = site.projects | where: "branch", include.key | sort: "importance" -%}
+{%- assign n = 0 -%}
+<div class="projects project-chapter">
+  <ol class="project-index">
+    {%- for project in chapter_projects -%}
+      {%- assign n = n | plus: 1 -%}
+      {% include project_row.html p=project index=n %}
+    {%- endfor -%}
+    {%- for extra in chapter.extras -%}
+      {%- assign n = n | plus: 1 -%}
+      {% include project_row.html p=extra index=n extra=true %}
+    {%- endfor %}
+  </ol>
+
+  <nav class="chapter-nav" aria-label="Other chapters">
+    <p class="chapter-nav-label">Other chapters</p>
+    <div class="chapter-nav-links">
+      {%- for c in site.data.project_tree %}
+      {%- unless c.key == include.key %}
+      <a class="chapter-link" href="{{ c.url | relative_url }}">
+        <span class="chapter-link-years">{{ c.years }}</span>
+        <span class="chapter-link-name">{{ c.name }} <span aria-hidden="true">&rarr;</span></span>
+        <span class="chapter-link-org">{{ c.org }}</span>
+      </a>
+      {%- endunless %}
+      {%- endfor %}
+    </div>
+  </nav>
+</div>

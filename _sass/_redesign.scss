@@ -524,3 +524,239 @@ html body a.pi-link {
   .project-section-head { animation-delay: .3s; }
   .pi-item { animation-delay: calc(.38s + var(--i, 0) * 80ms); }
 }
+
+// ---------------------------------------------------------------------------
+// Projects page — chapters as tabs (newest first)
+// ---------------------------------------------------------------------------
+
+.ptabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--global-text-color);
+  border-bottom: 1px solid var(--global-text-color);
+  margin-bottom: 1.75rem;
+}
+
+html body .ptab {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--global-divider-color);
+  border-radius: 0;
+  margin: 0;
+  padding: 1.1rem 1.1rem 1.2rem;
+  text-align: left;
+  color: var(--global-text-color);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  transition: background .25s;
+
+  &:last-child { border-right: 0; }
+
+  // vermilion bar that marks the open tab
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    background: var(--global-theme-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .45s var(--ease-out);
+  }
+
+  &:hover { background: color-mix(in srgb, var(--global-theme-color) 5%, transparent); }
+  &:focus-visible { outline: 2px solid var(--global-theme-color); outline-offset: -2px; }
+
+  &[aria-selected="true"] {
+    background: var(--global-card-bg-color);
+    &::after { transform: scaleX(1); }
+    .ptab-title { color: var(--global-theme-color); }
+  }
+}
+
+.ptab-years {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+
+.ptab-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  font-variation-settings: "SOFT" 40, "opsz" 48;
+  transition: color .2s;
+}
+
+.ptab-org {
+  font-size: .82rem;
+  color: var(--global-text-color-light);
+
+  b {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: .68rem;
+    color: var(--global-theme-color);
+    border: 1px solid currentColor;
+    padding: 0 .3rem;
+    margin-left: .25rem;
+    vertical-align: 1px;
+  }
+}
+
+.ptab-summary {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--global-text-color-light);
+  max-width: 60ch;
+  margin: 0 0 .5rem;
+}
+
+.ptab-panel:not([hidden]) {
+  animation: rise .55s var(--ease-out) both;
+}
+
+.ptab-panel .project-index > .pi-item:first-child { border-top: 1px solid var(--global-divider-color); }
+
+// Entries without a case-study page (papers, talks)
+.pi-kind {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--global-theme-color);
+  margin: 0 0 .35rem;
+}
+
+.pi-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .15rem;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 13px, var(--global-divider-color) 13px 14px),
+    var(--global-card-bg-color);
+}
+
+.pi-badge-name {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--global-text-color);
+}
+
+.pi-badge-year {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: .2em;
+  color: var(--global-theme-color);
+}
+
+@media (max-width: 720px) {
+  .ptabs { grid-template-columns: 1fr; }
+  html body .ptab {
+    border-right: 0;
+    border-bottom: 1px solid var(--global-divider-color);
+    padding: .8rem .25rem .9rem;
+    &:last-child { border-bottom: 0; }
+  }
+  .ptab-org { display: none; }
+}
+
+// ---------------------------------------------------------------------------
+// Chapter pages (Health AI / Pharmacy AI / Agriculture AI)
+// ---------------------------------------------------------------------------
+
+.chapter-nav {
+  margin-top: 4rem;
+}
+
+.chapter-nav-label {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+  border-bottom: 1px solid var(--global-text-color);
+  padding-bottom: .6rem;
+  margin: 0;
+}
+
+.chapter-nav-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+html body a.chapter-link {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: 1.1rem 1.1rem 1.25rem;
+  border-right: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--global-divider-color);
+  color: var(--global-text-color);
+  text-decoration: none;
+  transition: background .25s;
+
+  &:last-child { border-right: 0; }
+
+  &:hover {
+    background: var(--global-card-bg-color);
+    .chapter-link-name { color: var(--global-theme-color); }
+    .chapter-link-name span { transform: translateX(5px); }
+  }
+}
+
+.chapter-link-years {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+
+.chapter-link-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: -0.015em;
+  transition: color .2s;
+
+  span {
+    display: inline-block;
+    color: var(--global-theme-color);
+    transition: transform .3s var(--ease-out);
+  }
+}
+
+.chapter-link-org {
+  font-size: .85rem;
+  color: var(--global-text-color-light);
+}
+
+@media (max-width: 720px) {
+  .chapter-nav-links { grid-template-columns: 1fr; }
+  html body a.chapter-link { border-right: 0; }
+}
+
+// six menu items: tighten them on mid-size screens so the bar stays on one line
+@media (min-width: 576px) and (max-width: 900px) {
+  html body .navbar .navbar-nav .nav-item .nav-link {
+    letter-spacing: .04em;
+    padding-left: .35rem;
+    padding-right: .35rem;
+    font-size: .68rem;
+  }
+}

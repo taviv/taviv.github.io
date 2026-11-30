@@ -3,8 +3,9 @@ layout: page
 title: Farm360Ai — Satellite Imagery and AI for Crop Yield Prediction
 description: Founded DaganTech (AgriLogicAI) to predict crop yields and agricultural risks using computer vision and neural networks on satellite imagery, achieving 87–93% accuracy
 img: assets/img/agrilogic_slide07.jpg
-importance: 6
+importance: 1
 category: work
+branch: agriculture
 related_publications:
 ---
 
