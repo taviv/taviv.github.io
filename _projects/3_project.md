@@ -3,8 +3,9 @@ layout: page
 title: Cardiometabolic Treatment Trends in Pharmacy Records and Digital Surveys
 description: Precision public health using pharmacy prescription records and digital surveys to map cardiometabolic treatment rates across Canada
 img: assets/img/cardiometabolic_poster_p1.png
-importance: 7
+importance: 3
 category: work
+branch: pharmacy
 related_publications:
 ---
 

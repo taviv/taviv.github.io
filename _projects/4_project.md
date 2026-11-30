@@ -5,6 +5,7 @@ description: Comparing DP-CGAN and CTGAN for generating privacy-safe synthetic p
 img: assets/img/synthetic_data_slide5.png
 importance: 4
 category: work
+branch: pharmacy
 related_publications:
 ---
 

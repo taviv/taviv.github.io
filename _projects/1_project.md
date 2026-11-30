@@ -5,6 +5,7 @@ description: Product design and delivery of a patient-centric health data and AI
 img: assets/img/project_pharmacy.svg
 importance: 1
 category: work
+branch: pharmacy
 related_publications:
 ---
 

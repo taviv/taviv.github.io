@@ -5,11 +5,15 @@ layout: default
 <div class="post">
 
   <header class="post-header">
-    {%- if page.collection == 'projects' %}
-    <p class="eyebrow"><a href="{{ '/projects/' | relative_url }}">Projects</a> <span aria-hidden="true">/</span> Case study</p>
+    {%- if page.chapter %}
+    {%- assign ch = site.data.project_tree | where: "key", page.chapter | first %}
+    <p class="eyebrow">{{ ch.years }} <span aria-hidden="true">&middot;</span> {{ ch.org }}</p>
+    {%- elsif page.collection == 'projects' %}
+    {%- assign ch = site.data.project_tree | where: "key", page.branch | first %}
+    <p class="eyebrow"><a href="{% if ch %}{{ ch.url | relative_url }}{% else %}{{ '/projects/' | relative_url }}{% endif %}">{% if ch %}{{ ch.name }}{% else %}Projects{% endif %}</a> <span aria-hidden="true">/</span> Case study</p>
     {%- endif %}
     <h1 class="post-title">{{ page.title }}</h1>
-    <p class="post-description">{{ page.description }}</p>
+    <p class="post-description">{% if page.chapter %}{{ ch.summary }}{% else %}{{ page.description }}{% endif %}</p>
   </header>
 
   <article class="prose">

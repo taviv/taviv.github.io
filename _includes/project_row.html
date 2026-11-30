@@ -1,16 +1,34 @@
-<!-- _includes/project_row.html -->
+<!-- _includes/project_row.html — one leaf on the projects tree.
+     p = a project page, or an `extras` entry from _data/project_tree.yml -->
+{%- assign p = include.p -%}
 {%- assign num = include.index | prepend: '0' | slice: -2, 2 -%}
-<li class="pi-item" style="--i: {{ include.index | minus: 1 }}">
-  <a class="pi-link" href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}">
+{%- if include.extra -%}
+  {%- assign href = p.url | relative_url -%}
+  {%- assign more = p.more | default: "Read more" -%}
+{%- elsif p.redirect -%}
+  {%- assign href = p.redirect -%}
+  {%- assign more = "Read the case study" -%}
+{%- else -%}
+  {%- assign href = p.url | relative_url -%}
+  {%- assign more = "Read the case study" -%}
+{%- endif -%}
+<li class="pi-item{% if include.extra %} pi-extra{% endif %}" style="--i: {{ include.index | minus: 1 }}">
+  <a class="pi-link" href="{{ href }}">
     <span class="pi-num">{{ num }}</span>
     <div class="pi-body">
-      <h3 class="pi-title">{{ project.title }}</h3>
-      <p class="pi-desc">{{ project.description }}</p>
-      <span class="pi-more">Read the case study <span aria-hidden="true">&rarr;</span></span>
+      {%- if p.kind %}<p class="pi-kind">{{ p.kind }}</p>{% endif %}
+      <h3 class="pi-title">{{ p.title }}</h3>
+      <p class="pi-desc">{{ p.description }}</p>
+      <span class="pi-more">{{ more }} <span aria-hidden="true">&rarr;</span></span>
     </div>
-    {%- if project.img %}
+    {%- if p.img %}
     <div class="pi-thumb">
-      <img src="{{ project.img | relative_url }}" alt="" loading="lazy" width="420" height="315">
+      <img src="{{ p.img | relative_url }}" alt="" loading="lazy" width="420" height="263">
+    </div>
+    {%- elsif p.badge %}
+    <div class="pi-thumb pi-badge" aria-hidden="true">
+      <span class="pi-badge-name">{{ p.badge }}</span>
+      <span class="pi-badge-year">{{ p.badge_year }}</span>
     </div>
     {%- endif %}
   </a>

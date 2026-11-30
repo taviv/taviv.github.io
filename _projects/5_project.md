@@ -3,8 +3,9 @@ layout: page
 title: Causal Inference — Insulin Treatment and A1C Outcomes in Hospital Patients
 description: Investigating the causal link between insulin treatment and A1C values using MIMIC-IV EHR data and T-Learner causal estimation — presented at Vector Institute's Causal AI Bootcamp
 img: assets/img/causal_diabetes_slide5.jpg
-importance: 5
+importance: 2
 category: work
+branch: pharmacy
 related_publications:
 ---
 
