@@ -1,5 +1,5 @@
 <!-- _includes/project_chapter.html — the list of projects for one chapter.
-     Usage: {% include project_chapter.html key="health" %} -->
+     Used by the chapter pages in _pages/, which pass key="health" (or pharmacy, agriculture). -->
 {%- assign chapter = site.data.project_tree | where: "key", include.key | first -%}
 {%- assign chapter_projects = site.projects | where: "branch", include.key | sort: "importance" -%}
 {%- assign n = 0 -%}
