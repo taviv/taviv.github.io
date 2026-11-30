@@ -760,3 +760,45 @@ html body a.chapter-link {
     font-size: .68rem;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Inline data charts (.vz) — colours validated for CVD in both themes
+// ---------------------------------------------------------------------------
+
+:root {
+  --chart-1: #1D6FB8;   // blue
+  --chart-2: #C2402A;   // vermilion
+}
+
+html[data-theme='dark'] {
+  --chart-1: #3AA3E0;
+  --chart-2: #F2694A;
+}
+
+.prose .vz-figure {
+  padding: 1rem 1rem .5rem;
+  margin: 1.5rem 0 0;
+}
+
+svg.vz {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+
+  text { font-family: var(--font-body); }
+  .vz-tick   { font-family: var(--font-mono); font-size: 11px; fill: var(--global-text-color-light); }
+  .vz-n      { font-size: 10px; }
+  .vz-strong { fill: var(--global-text-color); }
+  .vz-axis   { font-size: 12.5px; fill: var(--global-text-color-light); }
+  .vz-legend { font-size: 12.5px; fill: var(--global-text-color); }
+  .vz-label  { font-size: 12.5px; fill: var(--global-text-color); }
+  .vz-value  { font-family: var(--font-mono); font-size: 12px; font-weight: 500; fill: var(--global-text-color); }
+  .vz-note   { font-family: var(--font-display); font-style: italic; font-size: 12.5px; fill: var(--global-text-color-light); }
+  .vz-hero   { font-family: var(--font-display); font-size: 34px; fill: var(--global-text-color); }
+
+  .vz-hit { cursor: default; }
+  .vz-mark { transition: opacity .15s; }
+  &:hover .vz-mark { opacity: .45; }
+  .vz-hit:hover .vz-mark { opacity: 1; }
+}
