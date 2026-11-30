@@ -27,11 +27,3 @@
   title: Founding an AI company
   org: DaganTech · AgriLogicAI
   summary: Satellite imagery and machine learning for crop-yield prediction and agricultural risk.
-  extras:
-    - title: Ensemble of Cubist Models for Soy Yield Prediction Using Soil Features and Remote Sensing Variables
-      description: Tzvi Aviv & V. Lundsgaard-Nielsen. 23rd Conference on Knowledge Discovery and Data Mining (KDD), Halifax, 2017.
-      url: /publications/
-      kind: Paper
-      badge: KDD
-      badge_year: 2017
-      more: See the publication
