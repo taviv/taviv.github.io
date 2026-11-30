@@ -1,89 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
-  <rect width="800" height="500" fill="#0d1b2a"/>
-  <!-- Background dots -->
-  <g fill="#1a3a5c" opacity="0.5">
-    <circle cx="100" cy="80" r="2"/><circle cx="200" cy="60" r="2"/><circle cx="350" cy="90" r="2"/>
-    <circle cx="500" cy="70" r="2"/><circle cx="650" cy="85" r="2"/><circle cx="720" cy="55" r="2"/>
-    <circle cx="80" cy="420" r="2"/><circle cx="180" cy="440" r="2"/><circle cx="700" cy="430" r="2"/>
-  </g>
-  <!-- PDF Document -->
-  <rect x="55" y="140" width="120" height="155" rx="6" fill="#1a2744" stroke="#4a90d9" stroke-width="2"/>
-  <rect x="55" y="140" width="120" height="30" rx="6" fill="#4a90d9"/>
-  <rect x="55" y="160" width="120" height="10" fill="#4a90d9"/>
-  <text x="115" y="161" text-anchor="middle" fill="white" font-family="monospace" font-size="11" font-weight="bold">PDF</text>
-  <text x="115" y="178" text-anchor="middle" fill="#7ec8e3" font-family="monospace" font-size="9">Drug Monograph</text>
-  <!-- doc lines -->
-  <g stroke="#2e5a8e" stroke-width="1.5">
-    <line x1="72" y1="195" x2="158" y2="195"/>
-    <line x1="72" y1="208" x2="158" y2="208"/>
-    <line x1="72" y1="221" x2="145" y2="221"/>
-    <line x1="72" y1="234" x2="158" y2="234"/>
-    <line x1="72" y1="247" x2="138" y2="247"/>
-    <line x1="72" y1="260" x2="158" y2="260"/>
-    <line x1="72" y1="273" x2="150" y2="273"/>
-  </g>
-  <text x="115" y="308" text-anchor="middle" fill="#7ec8e3" font-family="monospace" font-size="10">TNF Inhibitor</text>
-  <!-- Arrow PDF -> Chunks -->
-  <line x1="175" y1="218" x2="225" y2="218" stroke="#4a90d9" stroke-width="2" marker-end="url(#arr)"/>
-  <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#4a90d9"/>
-    </marker>
-    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#1abc9c"/>
-    </marker>
-    <marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L0,6 L8,3 z" fill="#f39c12"/>
-    </marker>
-  </defs>
-  <!-- Chunker box -->
-  <rect x="225" y="175" width="100" height="85" rx="6" fill="#162032" stroke="#1abc9c" stroke-width="1.5"/>
-  <text x="275" y="200" text-anchor="middle" fill="#1abc9c" font-family="monospace" font-size="10" font-weight="bold">Chunker</text>
-  <text x="275" y="216" text-anchor="middle" fill="#a9dfbf" font-family="monospace" font-size="9">1000 chars</text>
-  <text x="275" y="230" text-anchor="middle" fill="#a9dfbf" font-family="monospace" font-size="9">100 overlap</text>
-  <text x="275" y="248" text-anchor="middle" fill="#7fb3d3" font-family="monospace" font-size="9">LangChain</text>
-  <!-- Arrow chunks -> embedder -->
-  <line x1="325" y1="218" x2="375" y2="218" stroke="#1abc9c" stroke-width="2" marker-end="url(#arr2)"/>
-  <!-- Embedder box -->
-  <rect x="375" y="155" width="110" height="125" rx="6" fill="#162032" stroke="#9b59b6" stroke-width="1.5"/>
-  <text x="430" y="178" text-anchor="middle" fill="#9b59b6" font-family="monospace" font-size="10" font-weight="bold">Gemini</text>
-  <text x="430" y="194" text-anchor="middle" fill="#d7bde2" font-family="monospace" font-size="9">embedding-001</text>
-  <rect x="388" y="202" width="84" height="18" rx="3" fill="#2c1654" stroke="#9b59b6" stroke-width="1"/>
-  <text x="430" y="215" text-anchor="middle" fill="#bb8fce" font-family="monospace" font-size="8">retrieval_document</text>
-  <rect x="388" y="228" width="84" height="18" rx="3" fill="#2c1654" stroke="#f39c12" stroke-width="1"/>
-  <text x="430" y="241" text-anchor="middle" fill="#f0b27a" font-family="monospace" font-size="8">retrieval_query</text>
-  <text x="430" y="268" text-anchor="middle" fill="#7fb3d3" font-family="monospace" font-size="8">task_type matters!</text>
-  <!-- Arrow embedder -> chromadb -->
-  <line x1="485" y1="218" x2="535" y2="218" stroke="#9b59b6" stroke-width="2" marker-end="url(#arr)"/>
-  <!-- ChromaDB -->
-  <ellipse cx="600" cy="200" rx="55" ry="14" fill="#1b2631" stroke="#e74c3c" stroke-width="1.5"/>
-  <rect x="545" y="200" width="110" height="55" fill="#1b2631" stroke="#e74c3c" stroke-width="1.5"/>
-  <ellipse cx="600" cy="255" rx="55" ry="14" fill="#1b2631" stroke="#e74c3c" stroke-width="1.5"/>
-  <ellipse cx="600" cy="218" rx="55" ry="14" fill="none" stroke="#e74c3c" stroke-width="1" opacity="0.4"/>
-  <ellipse cx="600" cy="236" rx="55" ry="14" fill="none" stroke="#e74c3c" stroke-width="1" opacity="0.4"/>
-  <text x="600" y="232" text-anchor="middle" fill="#f1948a" font-family="monospace" font-size="10" font-weight="bold">ChromaDB</text>
-  <text x="600" y="316" text-anchor="middle" fill="#f1948a" font-family="monospace" font-size="9">Vector Store</text>
-  <!-- Question box -->
-  <rect x="220" y="360" width="200" height="50" rx="8" fill="#1b2631" stroke="#f39c12" stroke-width="1.5"/>
-  <text x="320" y="381" text-anchor="middle" fill="#f39c12" font-family="monospace" font-size="10" font-weight="bold">"What is the initiation</text>
-  <text x="320" y="397" text-anchor="middle" fill="#f39c12" font-family="monospace" font-size="10" font-weight="bold">dose?"</text>
-  <!-- Arrow question -> embedder -->
-  <path d="M 320 360 Q 320 310 430 280" stroke="#f39c12" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arr3)"/>
-  <!-- Arrow chromadb -> answer -->
-  <path d="M 600 269 Q 600 340 540 385" stroke="#e74c3c" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arr)"/>
-  <!-- Answer box -->
-  <rect x="460" y="360" width="280" height="70" rx="8" fill="#1b2631" stroke="#1abc9c" stroke-width="1.5"/>
-  <text x="600" y="382" text-anchor="middle" fill="#1abc9c" font-family="monospace" font-size="10" font-weight="bold">Gemini 2.5 Flash Answer</text>
-  <text x="600" y="398" text-anchor="middle" fill="#a9dfbf" font-family="monospace" font-size="9">Grounded to retrieved context only.</text>
-  <text x="600" y="414" text-anchor="middle" fill="#a9dfbf" font-family="monospace" font-size="9">"I don't know" if not in context.</text>
-  <!-- Title -->
-  <text x="400" y="45" text-anchor="middle" fill="#d6eaf8" font-family="sans-serif" font-size="18" font-weight="bold">Clinical Drug Monograph RAG</text>
-  <text x="400" y="70" text-anchor="middle" fill="#7fb3d3" font-family="sans-serif" font-size="13">Gemini Embeddings · ChromaDB · TNF Inhibitor Q&amp;A</text>
-  <!-- Step labels -->
-  <text x="115" y="130" text-anchor="middle" fill="#5d8aa8" font-family="sans-serif" font-size="10">① Load</text>
-  <text x="275" y="165" text-anchor="middle" fill="#5d8aa8" font-family="sans-serif" font-size="10">② Chunk</text>
-  <text x="430" y="145" text-anchor="middle" fill="#5d8aa8" font-family="sans-serif" font-size="10">③ Embed</text>
-  <text x="600" y="185" text-anchor="middle" fill="#5d8aa8" font-family="sans-serif" font-size="10">④ Store</text>
-  <text x="320" y="350" text-anchor="middle" fill="#5d8aa8" font-family="sans-serif" font-size="10">⑤ Query</text>
-  <text x="600" y="350" text-anchor="middle" fill="#5d8aa8" font-family="sans-serif" font-size="10">⑥ Answer</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Clinical Drug Monograph RAG" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+  <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#16181B" stroke-opacity=".05"/></pattern>
+  <marker id="ai" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#16181B" stroke-width="1.4"/></marker>
+  <marker id="as" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#C2402A" stroke-width="1.6"/></marker>
+  <marker id="at" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#1F5E5B" stroke-width="1.4"/></marker>
+</defs>
+<rect width="800" height="600" fill="#F3EEE4"/><rect width="800" height="600" fill="url(#g)"/>
+<text x="40" y="58" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="27" fill="#16181B" letter-spacing="-.4">Clinical Drug Monograph RAG</text>
+<text x="40" y="82" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="11" fill="#5C5F64" letter-spacing="1.2">GEMINI EMBEDDINGS · CHROMADB · TNF-ALPHA INHIBITOR Q&amp;A</text>
+<text x="760" y="40" text-anchor="end" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#C2402A" letter-spacing="2">FIG. B — PIPELINE</text>
+<line x1="40" y1="100" x2="760" y2="100" stroke="#16181B" stroke-width="1"/>
+<rect x="40" y="99" width="48" height="3" fill="#C2402A"/>
+<text x="40" y="134" text-anchor="start" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#5C5F64" letter-spacing="1.2">INDEX · ONCE</text>
+<text x="40" y="344" text-anchor="start" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#5C5F64" letter-spacing="1.2">ASK · PER QUESTION</text>
+<line x1="40" y1="316" x2="760" y2="316" stroke="#16181B" stroke-opacity=".25" stroke-dasharray="2 5"/>
+<rect x="44" y="156" width="150" height="108" fill="#16181B"/>
+<rect x="40" y="152" width="150" height="108" fill="#FBF8F2" stroke="#16181B" stroke-width="1.3"/>
+<rect x="52" y="164" width="22" height="18" fill="#C2402A"/>
+<text x="63" y="177" text-anchor="middle" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="#F3EEE4">01</text>
+<text x="82" y="178" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="15" fill="#16181B">Load</text>
+<text x="54" y="198" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">PDF monograph</text>
+<text x="54" y="213" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">PyPDF · GCS</text>
+<text x="54" y="228" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">LangChain</text>
+<rect x="226" y="156" width="150" height="108" fill="#16181B"/>
+<rect x="222" y="152" width="150" height="108" fill="#FBF8F2" stroke="#16181B" stroke-width="1.3"/>
+<rect x="234" y="164" width="22" height="18" fill="#C2402A"/>
+<text x="245" y="177" text-anchor="middle" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="#F3EEE4">02</text>
+<text x="264" y="178" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="15" fill="#16181B">Chunk</text>
+<text x="236" y="198" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">recursive split</text>
+<text x="236" y="213" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">1,000 chars</text>
+<text x="236" y="228" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">100 overlap</text>
+<rect x="408" y="156" width="162" height="108" fill="#16181B"/>
+<rect x="404" y="152" width="162" height="108" fill="#FBF8F2" stroke="#16181B" stroke-width="1.3"/>
+<rect x="416" y="164" width="22" height="18" fill="#C2402A"/>
+<text x="427" y="177" text-anchor="middle" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="#F3EEE4">03</text>
+<text x="446" y="178" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="15" fill="#16181B">Embed</text>
+<text x="418" y="198" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">gemini-embedding</text>
+<text x="418" y="213" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">-001</text>
+<text x="418" y="228" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">retrieval_document</text>
+<rect x="604" y="156" width="160" height="108" fill="#16181B"/>
+<rect x="600" y="152" width="160" height="108" fill="#16181B" stroke="#16181B" stroke-width="1.3"/>
+<rect x="612" y="164" width="22" height="18" fill="#C2402A"/>
+<text x="623" y="177" text-anchor="middle" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="#F3EEE4">04</text>
+<text x="642" y="178" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="15" fill="#F3EEE4">Store</text>
+<text x="614" y="198" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#C9C3B6">ChromaDB</text>
+<text x="614" y="213" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#C9C3B6">persistent</text>
+<text x="614" y="228" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#C9C3B6">vector store</text>
+<path d="M194,206 L216,206" fill="none" stroke="#16181B" stroke-width="1.3" marker-end="url(#ai)"/>
+<path d="M376,206 L398,206" fill="none" stroke="#16181B" stroke-width="1.3" marker-end="url(#ai)"/>
+<path d="M570,206 L594,206" fill="none" stroke="#16181B" stroke-width="1.3" marker-end="url(#ai)"/>
+<rect x="44" y="366" width="196" height="100" fill="#16181B"/>
+<rect x="40" y="362" width="196" height="100" fill="#FBF8F2" stroke="#16181B" stroke-width="1.3"/>
+<rect x="52" y="374" width="22" height="18" fill="#C2402A"/>
+<text x="63" y="387" text-anchor="middle" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="#F3EEE4">05</text>
+<text x="82" y="388" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="15" fill="#16181B">Question</text>
+<text x="54" y="408" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">"What is the</text>
+<text x="54" y="423" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">initiation dose?"</text>
+<rect x="294" y="366" width="186" height="100" fill="#16181B"/>
+<rect x="290" y="362" width="186" height="100" fill="#FBF8F2" stroke="#16181B" stroke-width="1.3"/>
+<rect x="302" y="374" width="22" height="18" fill="#C2402A"/>
+<text x="313" y="387" text-anchor="middle" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="#F3EEE4">06</text>
+<text x="332" y="388" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="15" fill="#16181B">Embed + retrieve</text>
+<text x="304" y="408" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">retrieval_query</text>
+<text x="304" y="423" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">top-k chunks</text>
+<text x="304" y="438" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">character budget</text>
+<rect x="534" y="366" width="230" height="100" fill="#C2402A"/>
+<rect x="530" y="362" width="230" height="100" fill="#FBF8F2" stroke="#C2402A" stroke-width="1.3"/>
+<rect x="542" y="374" width="22" height="18" fill="#C2402A"/>
+<text x="553" y="387" text-anchor="middle" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" font-weight="600" fill="#F3EEE4">07</text>
+<text x="572" y="388" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="15" fill="#16181B">Answer</text>
+<text x="544" y="408" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">Gemini 2.5 Flash</text>
+<text x="544" y="423" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">grounded in retrieved text;</text>
+<text x="544" y="438" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10.5" fill="#5C5F64">"I don't know" otherwise</text>
+<path d="M240,412 L284,412" fill="none" stroke="#C2402A" stroke-width="1.8" marker-end="url(#as)"/>
+<path d="M480,412 L524,412" fill="none" stroke="#C2402A" stroke-width="1.8" marker-end="url(#as)"/>
+<path d="M680,264 L680,300 L383,300 L383,356" fill="none" stroke="#1F5E5B" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#at)"/>
+<text x="672" y="292" text-anchor="end" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="9.5" fill="#1F5E5B" letter-spacing="0.4">similarity search</text>
+<text x="40" y="296" text-anchor="start" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" font-size="13" fill="#C2402A">task_type differs between steps 03 and 06</text>
+<line x1="40" y1="554" x2="760" y2="554" stroke="#16181B" stroke-opacity=".25"/>
+<text x="40" y="574" text-anchor="start" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#5C5F64" letter-spacing="1.2">ANSWERS CITE ONLY THE DOCUMENT</text>
+<text x="760" y="574" text-anchor="end" font-family="ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace" font-size="10" fill="#C2402A" letter-spacing="1.2">LANGCHAIN · GEMINI · CHROMA</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowZDFkZjgyZi1jM2M0LTRkZDgtODQ4Mi01YTM2NzYyZWU3M2UAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBBC6i/0IGbuCzFTwtpLE7kAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3ZDlmNDdjZS1lZDdjLTQ1MjEtODc3Ny03Y2ZlNGY3MjllYWRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoNhPN9F+ocg5GfZsF1vy3qgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggNkpDMTQJNJVbw74Vnhl+JIh4u08kfL5xpg1LgDvuiz6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEzxszEtE0YGSo5rg9BJnM8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIC5oTN8XoUGsF9zZX4CDrLohN4Nh1exXkpddUNA3Imr6ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSidZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjBkMWRmODJmLWMzYzQtNGRkOC04NDgyLTVhMzY3NjJlZTczZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjBhODVhN2EyLWExYmQtNDY5MC1iYTdjLTBjOWNlZjRlMzNjZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA2SkMxNAk0lVvDvhWeGX4kiHi7TyR8vnGmDUuAO+6LPqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg9gvTVLD0xWlVME2YHWn0A6L8fereAbskJufAAnX9hJ6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggfoFOXIbNvQmo32FwqwM7/eguskXLZGwxDt347W5vZ5x0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAS4+ohaW4/anPrj7DmdhR2/IHhVEct/Sl/jURiprAIi0/XvT2x6akah2mDlPnRCOijX3bQTVH4oHkBBNR4jTso=</c2pa:manifest></metadata></svg>
